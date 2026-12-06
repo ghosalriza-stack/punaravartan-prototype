@@ -324,7 +324,7 @@ function screens(){
   if(sc==='registered')return pbar('')+'<div class="scr" style="text-align:center;align-items:stretch"><div class="coinpop">'+illo(modak(110))+'</div><div class="eyebrow acc">REGISTERED</div><h1>Your Ganpati is on the loop</h1>'+
   '<div class="wallet coinpop"><small>REWARD ADDED</small><div class="big num">+200 coins</div><small>worth ₹20 on your next idol</small></div>'+
   '<p class="lead">Celebrate freely. Come back after the festival and we double it.</p>'+
-  '<button class="btn" data-act="reset">Done '+ic('check')+'</button></div>';
+  '<button class="btn" data-act="goto" data-to="home">Go to my Ganpati '+ic('arrow')+'</button></div>';
   if(sc==='home')return pbar('')+'<div class="scr"><div style="display:flex;align-items:center;gap:12px;justify-content:space-between"><div><div class="eyebrow">Hi, '+esc(S.name.split(' ')[0])+'</div><h1>Your Ganpati journey</h1></div></div>'+
   '<div class="wallet"><small>COIN BALANCE</small><div class="big num">'+S.coins+' <span style="font-size:1rem;font-family:var(--font-body)">coins</span></div><small class="num">≈ ₹'+rs(S.coins)+' off your next idol</small>'+
   (r&&stageIdx(r)>=2?'':'<div class="next">'+ic('gift')+'<span><b>+400 coins</b> when we collect your idol</span></div>')+'</div>'+
@@ -350,7 +350,7 @@ function screens(){
     return pbar('home')+'<div class="scr"><div style="text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center"><div class="hero-ic coinpop">'+ic('check',44)+'</div><div class="eyebrow acc">REQUEST #'+r.id+'</div><h1>Pickup booked</h1></div>'+
     '<div class="card"><div class="kv"><div><span>'+ic('cal',16)+' Day</span><b>'+fmt(addDays(r.day))+'</b></div><div><span>'+ic('clock',16)+' Time</span><b>'+r.slot+'</b></div><div><span>'+ic('pin',16)+' Address</span><b>'+esc(S.address)+'</b></div></div></div>'+
     '<div class="card"><div class="eyebrow">PICKUP PROGRESS</div><div class="vsteps">'+vs+'</div></div>'+
-    (i>=2?'<button class="btn acc" data-act="goto" data-to="complete">See my reward '+ic('arrow')+'</button>':'<div class="card" style="background:var(--info-bg);border-color:transparent"><p style="color:var(--info)">Demo tip: open the Operations view to assign and collect this pickup. This screen updates when you come back.</p><button class="btn sec sm" data-act="opsopen">Open in Operations</button></div>')+'</div>'+navbar('ret');
+    (i>=2?'<button class="btn acc" data-act="goto" data-to="complete">See my reward '+ic('arrow')+'</button>':'<div class="card" style="background:var(--info-bg);border-color:transparent"><p style="color:var(--info)">In real life our team collects the idol from your door. For this demo, tap below to simulate the pickup.</p><button class="btn sec sm" data-act="simpickup">Simulate pickup</button></div>')+'</div>'+navbar('ret');
   }
   if(sc==='complete'&&r)return pbar('home')+'<div class="scr" style="text-align:center;align-items:stretch"><div class="coinpop">'+illo(gan(110))+'</div><div class="eyebrow acc">RETURN VERIFIED</div><h1>You closed the loop</h1><p class="lead">Your Ganpati is on its way to be renewed. The clay returns to artisans for next season.</p>'+
   '<div class="card" style="text-align:left"><div class="kv"><div><span>Registered idol</span><b class="num">+200 coins</b></div><div><span>Returned idol</span><b class="num" style="color:var(--brand)">+400 coins</b></div><div><span><b>Total earned</b></span><b class="num">600 coins · ₹60</b></div></div></div>'+
@@ -473,6 +473,7 @@ app.addEventListener('click',function(e){
   else if(a==='day'){S.dayPick=+b.getAttribute('data-n');}
   else if(a==='slot'){S.slotPick=+b.getAttribute('data-n');}
   else if(a==='book'){if(!S.address.trim()){toast('Add a pickup address');return;}newRequest();S.screen='booked';toast('Pickup booked');}
+  else if(a==='simpickup'){var rq=S.req;if(rq&&rq.status!=='Collected'){rq.status='Collected';S.coins+=400;toast('Collected. +400 coins issued');}}
   else if(a==='opsopen'){S.view='ops';S.tab='requests';S.sel=S.req.id;history.replaceState(null,'','#operations');}
   else if(a==='redeem'){var v=rs(S.coins);S.redeemed={rs:v,code:'PV-'+v+'-'+IDOL.id.replace('-','')};S.coins=0;toast('Voucher created');}
   else if(a==='reset'){S=seed();S.view='customer';}
